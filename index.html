@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabel Ley — Madeji Estudio | Diseño, Pintura y Fotografía</title>
+<meta name="description" content="Portafolio personal de María Isabel Ley Noriega (Madeji Estudio): artes plásticas, fotografía de estudio y diseño gráfico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Judson:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blanco:#FFFFFF;
+  --gris-claro:#F3F3F3;
+  --gris-medio:#EEEEEE;
+  --borde:#E2E2E2;
+  --negro:#1A1C1C;
+  --cafe:#5B4041;
+  --vino:#94002A;
+  --vino-hover:#720020;
+  --ciruela:#8A4776;
+  --rosa-pastel:#FFDADB;
+  --serif:'Judson',Georgia,serif;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+  --radio:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blanco);color:var(--negro);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;color:var(--negro);line-height:1.12}
+h1{font-size:clamp(2.3rem,5vw,3.7rem)}
+h2{font-size:clamp(1.85rem,4vw,2.65rem)}
+h3{font-size:clamp(1.25rem,2.4vw,1.55rem)}
+.etiqueta{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vino);display:block}
+.sub-editorial{font-family:var(--serif);font-style:italic;color:var(--ciruela);font-size:clamp(1.3rem,2.8vw,1.85rem)}
+.tag-pastel{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--rosa-pastel);color:var(--vino)}
+
+/* BOTONES */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 26px;border-radius:8px;
+  font-family:var(--sans);font-size:.9375rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  text-decoration:none;text-align:center;
+  background:var(--vino);color:var(--blanco);border:2px solid var(--vino);
+  cursor:pointer;transition:background .15s,transform .15s;
+}
+.btn:hover{background:var(--vino-hover);border-color:var(--vino-hover);transform:translateY(-1px)}
+.btn-sec{background:transparent;color:var(--negro);border:1.5px solid var(--borde)}
+.btn-sec:hover{border-color:var(--vino);color:var(--vino)}
+
+/* CINTA + NAV */
+.ticker{background:var(--vino);color:var(--blanco);padding:8px 24px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-align:center}
+.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.header-inner{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.marca{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.marca strong{font-family:var(--serif);font-size:1.55rem;color:var(--negro)}
+.marca span{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ciruela)}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px 24px}
+.nav-links a{text-decoration:none;font-size:.875rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 4px;color:var(--cafe)}
+.nav-links a:hover{color:var(--vino)}
+
+/* HERO */
+#inicio{padding-top:48px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero-texto p.lead{font-family:var(--serif);font-size:1.1875rem;color:var(--cafe);margin:18px 0 28px;max-width:50ch}
+.hero-acciones{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
+.metricas-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:20px;border-top:1px solid var(--borde)}
+.metricas-3 strong{display:block;font-family:var(--serif);font-size:1.75rem;color:var(--negro)}
+.metricas-3 span{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cafe)}
+
+.pieza-hero{background:var(--gris-claro);border:1px solid var(--borde);border-radius:var(--radio);padding:16px}
+.pieza-hero img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.pieza-hero-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+
+/* TÉCNICAS + MUESTRA */
+.ejes{background:var(--gris-claro);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
+.cabecera p.desc{max-width:48ch;color:var(--cafe);font-family:var(--serif);font-size:1.0625rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+.card{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(26,28,28,.07)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--gris-medio)}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;font-weight:700;color:var(--cafe)}
+.card-body p{color:var(--cafe);font-family:var(--serif);font-size:1rem}
+.card-pie{margin-top:auto;padding-top:12px;border-top:1px solid var(--gris-medio);display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:700;color:var(--vino)}
+
+/* AUTORA */
+.sobre-grid{
+  margin-top:52px;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
+  padding:32px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;
+}
+.sobre-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.sobre-grid blockquote{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--ciruela);margin:10px 0 14px}
+
+/* GALERÍA Y FILTROS */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filtro-btn{
+  min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--borde);
+  background:var(--blanco);color:var(--cafe);font-family:var(--sans);font-size:.8125rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+}
+.filtro-btn[aria-pressed="true"],.filtro-btn:hover{background:var(--vino);color:var(--blanco);border-color:var(--vino)}
+
+/* CONTACTO Y FORMSPREE */
+#contacto{background:var(--gris-claro);border-top:1px solid var(--borde)}
+.contacto-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin-top:28px}
+.panel{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:24px;margin-bottom:18px}
+.panel h3{margin-bottom:8px}
+.panel p{font-family:var(--serif);color:var(--cafe);margin-bottom:14px}
+.canal-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--gris-claro);border:1px solid var(--borde);border-radius:10px;margin-top:10px;text-decoration:none}
+.canal-item:hover{border-color:var(--vino)}
+
+form.ley-form{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:30px;display:grid;gap:18px}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo label{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;color:var(--negro)}
+.campo input,.campo select,.campo textarea{
+  width:100%;min-height:48px;padding:12px 14px;border-radius:8px;
+  border:1px solid #C8C2C2;background:var(--gris-claro);font:400 1rem var(--sans);color:var(--negro);
+}
+.campo textarea{min-height:120px;resize:vertical}
+form.ley-form .btn{width:100%}
+
+footer{background:var(--blanco);border-top:1px solid var(--borde);padding:48px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:28px}
+.footer-grid ul{list-style:none;display:grid;gap:8px;font-size:.9375rem;color:var(--cafe)}
+.footer-grid a{text-decoration:none}
+.footer-grid a:hover{color:var(--vino);text-decoration:underline}
+.footer-base{padding-top:18px;border-top:1px solid var(--borde);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.8125rem;color:var(--cafe)}
+
+@media(max-width:920px){
+  .hero-grid,.sobre-grid,.contacto-grid,.footer-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  section{padding:48px 0}
+  .grid-3,.metricas-3,.form-2{grid-template-columns:1fr}
+  .hero-acciones .btn{width:100%}
+  form.ley-form,.sobre-grid{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker">PORTAFOLIO ACTUALIZADO 2026 · ARTES PLÁSTICAS, FOTOGRAFÍA Y DISEÑO · DISPONIBLE</div>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="marca" href="#inicio">
+      <strong>Madeji estudio</strong>
+      <span>Diseño y Arte · Isabel Ley</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#galeria">Galería</a>
+      <a href="#sobre-mi">Sobre Mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a class="btn" href="#contacto" style="min-height:42px;padding:8px 18px">Comisiones Abiertas</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-texto">
+        <span class="etiqueta">Portafolio personal · Diseño gráfico · 2023–2026</span>
+        <h1>Isabel Ley</h1>
+        <p class="sub-editorial">Diseño, Pintura y Fotografía — Proyectos hechos durante la universidad</p>
+        <p class="lead">Estudiante de la licenciatura en diseño de la comunicación gráfica. Me gusta intentar un poco de cada técnica artística e incluso intentar combinarlas.</p>
+        <div class="hero-acciones">
+          <a class="btn" href="#galeria">Explorar Galería →</a>
+          <a class="btn btn-sec" href="#contacto">Contacto</a>
+        </div>
+        <div class="metricas-3">
+          <div><strong>10+</strong><span>Proyectos</span></div>
+          <div><strong>3</strong><span>Disciplinas</span></div>
+          <div><strong>2026</strong><span>Disponible encargos</span></div>
+        </div>
+      </div>
+
+      <article class="pieza-hero">
+        <img src="img/madeji-logo.webp" alt="Logotipo de marca personal Gallo Madeji de Isabel Ley">
+        <div class="pieza-hero-meta">
+          <div>
+            <span class="etiqueta">Logotipo · Marca personal</span>
+            <h3>Madeji Estudio</h3>
+            <small style="color:var(--cafe)">Identidad visual de diseño y arte · Mazatlán, México</small>
+          </div>
+          <span class="tag-pastel">2026</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TÉCNICAS ARTÍSTICAS + MUESTRA BREVE ============ -->
+<section class="ejes">
+  <div class="wrap">
+    <div class="cabecera">
+      <div>
+        <span class="etiqueta">Técnicas artísticas</span>
+        <h2>Mis tres técnicas</h2>
+      </div>
+      <p class="desc">Desde el uso de técnicas manuales en artes plásticas hasta fotografía de estudio y diseño gráfico digital.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <img src="img/oleo-ojo.webp" alt="Pintura al óleo de un ojo por Isabel Ley" loading="lazy">
+        <div class="card-body">
+          <span class="etiqueta">01 · Pinturas / Esculturas</span>
+          <h3>Artes plásticas</h3>
+          <p>Cuadros hechos con acrílico y óleo, además de esculturas realizadas con barro y arcilla de secado al aire libre.</p>
+          <div class="card-pie"><span>ÓLEO · ACRÍLICO · ARCILLA</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/foto-estudio.webp" alt="Fotografía editorial de estudio por Isabel Ley" loading="lazy">
+        <div class="card-body">
+          <span class="etiqueta">02 · Estudio y calle</span>
+          <h3>Fotografía</h3>
+          <p>Fotografía en estudio con distintas temáticas, desde retratos hasta de productos y práctica de fotografía de calle.</p>
+          <div class="card-pie"><span>DE ESTUDIO · STREET PHOTOGRAPHY</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/samurai.webp" alt="Ilustración Samurái Ojos Azules por Isabel Ley" loading="lazy">
+        <div class="card-body">
+          <span class="etiqueta">03 · Digital e impreso</span>
+          <h3>Diseño gráfico</h3>
+          <p>Ilustración en vectores, diseño de cartel, diseño editorial, branding y manejo de softwares de Adobe.</p>
+          <div class="card-pie"><span>EDITORIAL · CARTELES · ILUSTRACIÓN</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="cabecera" style="margin-top:56px">
+      <div>
+        <span class="etiqueta">Muestra breve · Quinto semestre</span>
+        <h2>Obras y trabajos recientes</h2>
+      </div>
+      <a class="btn btn-sec" href="#galeria">Ver catálogo completo en Galería →</a>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <img src="img/cacatua.webp" alt="Retrato al óleo de una cacatúa rosa" loading="lazy">
+        <div class="card-body">
+          <span class="tag-pastel">Pintura</span>
+          <h3>Retrato de una cacatúa rosa</h3>
+          <p>Óleo sobre lienzo · 30 × 40 cm.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/chiripa.webp" alt="Fotografía de vocalista en Festival de música Chiripa" loading="lazy">
+        <div class="card-body">
+          <span class="tag-pastel">Fotografía</span>
+          <h3>Festival de música Chiripa</h3>
+          <p>Fotografía en eventos.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/suaves.webp" alt="Rediseño de marca Suaves" loading="lazy">
+        <div class="card-body">
+          <span class="tag-pastel">Diseño</span>
+          <h3>Rediseño de marca Suaves</h3>
+          <p>Diseño de marca e identidad visual.</p>
+        </div>
+      </article>
+    </div>
+
+    <article class="sobre-grid" id="sobre-mi">
+      <img src="img/isabel.webp" alt="Autorretrato de María Isabel Ley" loading="lazy">
+      <div>
+        <span class="etiqueta">Autora del portafolio</span>
+        <h2>Hola, soy Isabel</h2>
+        <blockquote>“Una hada artesana que intenta aprender un poco de cada técnica artística”</blockquote>
+        <p style="font-family:var(--serif);color:var(--cafe);margin-bottom:14px">Soy estudiante en la licenciatura de diseño gráfico. Desde mi adolescencia captó mi atención el color del mundo artístico, comenzando en cursos de pintura para pasar a estar cursando una licenciatura artística.</p>
+        <p style="font-family:var(--serif);color:var(--cafe);margin-bottom:16px">En la mayoría de mis trabajos he tenido la oportunidad de mostrar mis gustos y mi personalidad por medio del arte.</p>
+        <span class="tag-pastel">Proceso artístico · Estudiante de diseño 2024–2028</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="cabecera">
+      <div>
+        <span class="etiqueta">Portafolio personal · Obras realizadas</span>
+        <h2>Galería de proyectos universitarios</h2>
+      </div>
+      <p class="desc">Selección de trabajos recientes, proyectos personales y cuadros a la venta, además de servicios de diseño que ofrezco.</p>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar galería por disciplina">
+      <button class="filtro-btn" type="button" data-cat="todos" aria-pressed="true">Todas (9)</button>
+      <button class="filtro-btn" type="button" data-cat="plasticas" aria-pressed="false">Artes plásticas</button>
+      <button class="filtro-btn" type="button" data-cat="fotografias" aria-pressed="false">Fotografías</button>
+      <button class="filtro-btn" type="button" data-cat="diseno" aria-pressed="false">Diseño gráfico</button>
+    </div>
+
+    <div class="grid-3" id="grid-obras">
+      <article class="card" data-cat="plasticas">
+        <img src="img/donas.webp" alt="Pintura acrílica de caja de donas" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Artes plásticas</span><span>Bajo pedido</span></div>
+          <h3>Pinturas acrílicas — Caja de donas</h3>
+          <p>Pintura personalizada en lienzo, un pequeño cuadro de una caja de donas semi realista. 25 × 30 cm · Acrílico en tela.</p>
+          <div class="card-pie"><span>25 × 30 cm</span><a href="#contacto">Cotizar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="fotografias">
+        <img src="img/halloween.webp" alt="Sesión fotográfica temática de Halloween en estudio" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Fotografías</span><span>Servicio</span></div>
+          <h3>Sesión fotográfica en estudio</h3>
+          <p>Sesión con temática de Halloween, diseño de vestuario y práctica con luz de color. 10 fotos editadas en estudio.</p>
+          <div class="card-pie"><span>10 fotos editadas</span><a href="#contacto">Cotizar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="diseno">
+        <img src="img/diosa-luna.webp" alt="Cartel Diosa de la Luna elaborado en Photoshop" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Diseño gráfico</span><span>Servicio</span></div>
+          <h3>Diseño de cartel — “Diosa de la Luna”</h3>
+          <p>Temática de dioses mitológicos, en este caso sobre la “Diosa de la Luna”. 60 × 90 cm · Elaborado en Photoshop.</p>
+          <div class="card-pie"><span>60 × 90 cm</span><a href="#contacto">Cotizar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="fotografias">
+        <img src="img/tortugas.webp" alt="Fotografía en playa durante liberación de tortugas marinas" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Fotografías</span><span>Evento 2025</span></div>
+          <h3>Liberación de tortugas marinas</h3>
+          <p>Fotografía en la playa por la liberación de tortugas marinas. Cobertura de evento en exterior.</p>
+          <div class="card-pie"><span>Fotografía exterior</span><a href="#contacto">Cotizar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="diseno">
+        <img src="img/revista.webp" alt="Portada de revista horizontal inspirada en los años 2000s" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Diseño gráfico</span><span>Editorial</span></div>
+          <h3>Revista horizontal años 2000s</h3>
+          <p>Diseño editorial de revista horizontal con una estética inspirada en la década de los 2000s.</p>
+          <div class="card-pie"><span>Diseño editorial</span><a href="#contacto">Cotizar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plasticas">
+        <img src="img/grogu.webp" alt="Escultura artesanal en arcilla de Grogu mexicano" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Artes plásticas</span><span>Escultura</span></div>
+          <h3>Escultura en arcilla — Grogu</h3>
+          <p>Escultura modelada a mano con arcilla de secado al aire libre y acabados pintados a mano.</p>
+          <div class="card-pie"><span>Arcilla</span><a href="#contacto">Consultar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plasticas">
+        <img src="img/oleo-ojo.webp" alt="Pintura al óleo de un ojo" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Artes plásticas</span><span>Óleo</span></div>
+          <h3>Estudio de ojo al óleo</h3>
+          <p>Pintura al óleo sobre lienzo enfocada en luces, reflejos y detalle cromático.</p>
+          <div class="card-pie"><span>Óleo sobre lienzo</span><a href="#contacto">Consultar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="diseno">
+        <img src="img/samurai.webp" alt="Ilustración digital Samurái Ojos Azules" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Diseño gráfico</span><span>Ilustración</span></div>
+          <h3>Samurái de Ojos Azules</h3>
+          <p>Ilustración digital enfocada en composición de personaje, color y trazos expresivos.</p>
+          <div class="card-pie"><span>Ilustración digital</span><a href="#contacto">Consultar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plasticas">
+        <img src="img/cacatua.webp" alt="Retrato al óleo de una cacatúa rosa" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag-pastel">Artes plásticas</span><span>30 × 40 cm</span></div>
+          <h3>Retrato de una cacatúa rosa</h3>
+          <p>Pintura al óleo sobre lienzo con paleta rosada y estudio de textura en plumaje.</p>
+          <div class="card-pie"><span>Óleo · 30 × 40 cm</span><a href="#contacto">Consultar →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO Y FORMSPREE ============ -->
+<section id="contacto">
+  <div class="wrap">
+    <span class="etiqueta">Contacto &amp; comisiones</span>
+    <h2 style="margin:8px 0 10px">Iniciemos una conversación.</h2>
+    <p style="font-family:var(--serif);color:var(--cafe);max-width:58ch">Disponible para colaboraciones, proyectos creativos, diseño gráfico, sesiones fotográficas y comisiones artísticas.</p>
+
+    <div class="contacto-grid">
+      <div>
+        <div class="panel">
+          <span class="etiqueta">Canales directos · Atención oficial</span>
+          <h3>Vías Inmediatas de Comunicación</h3>
+          <p>Mazatlán, Sinaloa, México — Comisiones locales y proyectos digitales.</p>
+          <a class="canal-item" href="mailto:isa.an.artist05@gmail.com">
+            <span><small class="etiqueta">Correo</small><strong>isa.an.artist05@gmail.com</strong></span>
+            <span>Escribir →</span>
+          </a>
+          <a class="canal-item" href="https://wa.me/526692532021" target="_blank" rel="noopener noreferrer">
+            <span><small class="etiqueta">Teléfono / WhatsApp</small><strong>+52 669 253 2021</strong></span>
+            <span>Enviar WhatsApp ↗</span>
+          </a>
+        </div>
+
+        <div class="panel">
+          <span class="etiqueta">Redes &amp; portafolios</span>
+          <!-- ALUMNA: cambia los "#" por tus enlaces reales -->
+          <a class="canal-item" href="#"><span>Instagram</span><strong>@madeji_mx</strong></a>
+          <a class="canal-item" href="#"><span>Behance</span><strong>Madeji&amp;Isa</strong></a>
+          <a class="canal-item" href="#"><span>LinkedIn</span><strong>Isabel Ley</strong></a>
+        </div>
+      </div>
+
+      <!-- ALUMNA: reemplaza TU_CODIGO por el código que te da formspree.io -->
+      <form class="ley-form" action="https://formspree.io/f/TU_CODIGO" method="POST">
+        <div>
+          <span class="etiqueta">Formulario &amp; mensaje directo</span>
+          <h3 style="font-size:1.75rem;margin-top:4px">Solicita tu cotización o comisión</h3>
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Tipo de servicio o consulta *</label>
+          <select id="tipo" name="tipo_servicio" required>
+            <option value="Artes Plásticas (Pintura / Escultura)">Artes Plásticas (Pintura / Escultura)</option>
+            <option value="Fotografía (Estudio / Eventos)">Fotografía (Estudio / Eventos)</option>
+            <option value="Diseño Gráfico (Cartel / Editorial / Branding)">Diseño Gráfico (Cartel / Editorial / Branding)</option>
+            <option value="Colaboración o Proyecto Creativo">Colaboración o Proyecto Creativo</option>
+          </select>
+        </div>
+
+        <div class="form-2">
+          <div class="campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="email" placeholder="tu@correo.com" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono / WhatsApp (opcional)</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+52 ...">
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Cuéntame sobre tu idea o encargo *</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Describe la técnica, medidas, fecha o proyecto que tienes en mente..." required></textarea>
+        </div>
+
+        <button class="btn" type="submit">Enviar Mensaje →</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="font-family:var(--serif);font-size:1.6rem;display:block;margin-bottom:8px">Isabel Ley</strong>
+        <p style="font-family:var(--serif);color:var(--cafe);margin-bottom:10px">Portafolio de estudiante de diseño gráfico. Desde el uso de técnicas manuales hasta técnicas digitales.</p>
+        <span class="tag-pastel">ARTES PLÁSTICAS · FOTOGRAFÍA DE ESTUDIO · DISEÑO GRÁFICO</span>
+      </div>
+      <div>
+        <span class="etiqueta" style="margin-bottom:10px">Navegación</span>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#sobre-mi">Sobre Mí</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="etiqueta" style="margin-bottom:10px">Contacto</span>
+        <ul>
+          <li><a href="mailto:isa.an.artist05@gmail.com">isa.an.artist05@gmail.com</a></li>
+          <li><a href="https://wa.me/526692532021" target="_blank" rel="noopener noreferrer">+52 669 253 2021</a></li>
+          <li>Instagram: @madeji_mx</li>
+          <li>Behance: Madeji&amp;Isa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>2026 ISABEL LEY · PORTAFOLIO DE DISEÑO &amp; ARTE</span>
+      <span>Mazatlán, Sinaloa, México</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.filtro-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#grid-obras .card').forEach(card => {
+      card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'flex' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
